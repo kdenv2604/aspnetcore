@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+      "bytes": 14
+    },
+    {
+      "path": "BuildAndCompare.ps1",
+      "sha256": "4b9972c09faa8fe91bff80aff8cb5ec5d58588e6b6b15ae44cda6d5f9429d12b",
+      "bytes": 7531
+    },
+    {
+      "path": "DelegateTests.before.cs",
+      "sha256": "faf1fc5a3683b528cf33444dcdfdba386d0f7c8c00de7b772bc1f3febbc17d41",
+      "bytes": 15291
+    },
+    {
+      "path": "DelegateTests.cs",
+      "sha256": "866c347e241f4cf80d496778e36b819e23e26bbd7d37e74b459fe8b22b1c3030",
+      "bytes": 15824
+    },
+    {
+      "path": "README.md",
+      "sha256": "c689cb024a397585ac575195d57ef3cc91b6d6fbb545656f639de6732bcfd4fa",
+      "bytes": 3281
+    },
+    {
+      "path": "RunDelegateComparison.py",
+      "sha256": "b2f19b26407ba4b89073561d0c5f53a8f4b7bee2c84f67882e2f3a7d09d2a6ad",
+      "bytes": 26962
+    }
+  ],
+  "upstreamFix": "50f5c66e0b4522be2848078a14f418fb74fe59dc",
+  "apiSnapshot": "e51036d82db56fc57d13ee99adbd20cb1360742fc613c54cb1f2d984ae2d5edc",
+  "baseRevision": "dd9a9a582f3f53921960402adb1bb6bc5bf8948e"
+}

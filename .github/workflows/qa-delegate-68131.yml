@@ -1,0 +1,56 @@
+name: QA DelegateAfterReceiverRestart 68131
+
+on:
+  push:
+    branches:
+      - qa/delegate-68131-before-after
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-delegate-68131-before-after
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    steps:
+      - name: Checkout approved QA tooling
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: qa
+          sparse-checkout: qa/delegate-68131
+          persist-credentials: false
+      - name: Checkout exact failed CI source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dotnet/aspnetcore
+          ref: dd9a9a582f3f53921960402adb1bb6bc5bf8948e
+          path: source
+          persist-credentials: false
+      - name: Build original and fixed tests, then compare fresh processes
+        shell: pwsh
+        run: >-
+          & ./qa/qa/delegate-68131/BuildAndCompare.ps1
+          -Source "${{ github.workspace }}/source"
+          -Tools "${{ github.workspace }}/qa/qa/delegate-68131"
+          -RunnerTemp "${{ runner.temp }}"
+          -RepeatCount 100
+      - name: Preserve focused evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: delegate-68131-evidence
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/delegate68131-buildlogs/**
+            ${{ runner.temp }}/delegate68131-evidence/*.json
+            ${{ runner.temp }}/delegate68131-evidence/**/summary.json
+            ${{ runner.temp }}/delegate68131-evidence/**/result.json
+            ${{ runner.temp }}/delegate68131-evidence/**/process.json
+            ${{ runner.temp }}/delegate68131-evidence/**/*.trx
+            ${{ runner.temp }}/delegate68131-evidence/**/stdout.log
