@@ -56,10 +56,11 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
 
 function Build-Test([string]$Variant) {
+    $msbuildArgs = @('/m:4', '/p:RunQuarantinedTests=true', '/p:UseVSTestRunner=true')
     $buildArgs = @(
         '-BuildManaged', '-NoBuildNative', '-NoBuildNodeJS', '-NoBuildJava',
         '-NoBuildInstallers', '-Configuration', 'Release', '-Projects', $project,
-        '/m:4', '/p:RunQuarantinedTests=true', '/p:UseVSTestRunner=true'
+        $msbuildArgs
     )
     @{ program = (Get-Command pwsh).Source; argv = @('-NoProfile', '-NonInteractive', '-File', (Join-Path $Source 'eng/build.ps1')) + $buildArgs; cwd = $Source } |
         ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $buildLogs "$Variant-command.json") -Encoding utf8
