@@ -214,7 +214,7 @@ def command(config, variant, directory):
         "/TestCaseFilter:FullyQualifiedName=" + TEST + "&Quarantined=true",
         "/Settings:" + str(directory / "settings.runsettings"),
         "/ResultsDirectory:" + str(directory / "results"),
-        "/Logger:trx;LogFileName:result.trx", "/Logger:console;verbosity=normal",
+        "/Logger:trx;LogFileName=result.trx", "/Logger:console;verbosity=normal",
         "/Diag:" + str(directory / "vstest.log"),
     ]
 
