@@ -56,17 +56,26 @@ $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
 
 function Build-Test([string]$Variant) {
-    $msbuildArgs = @('/m:4', '/p:RunQuarantinedTests=true', '/p:UseVSTestRunner=true')
     $buildArgs = @(
         '-BuildManaged', '-NoBuildNative', '-NoBuildNodeJS', '-NoBuildJava',
         '-NoBuildInstallers', '-Configuration', 'Release', '-Projects', $project,
-        $msbuildArgs
+        '/m:4', '/p:RunQuarantinedTests=true', '/p:UseVSTestRunner=true'
     )
+    $buildParams = @{
+        BuildManaged = $true
+        NoBuildNative = $true
+        NoBuildNodeJS = $true
+        NoBuildJava = $true
+        NoBuildInstallers = $true
+        Configuration = 'Release'
+        Projects = $project
+    }
+    $msbuildArgs = @('/m:4', '/p:RunQuarantinedTests=true', '/p:UseVSTestRunner=true')
     @{ program = (Get-Command pwsh).Source; argv = @('-NoProfile', '-NonInteractive', '-File', (Join-Path $Source 'eng/build.ps1')) + $buildArgs; cwd = $Source } |
         ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $buildLogs "$Variant-command.json") -Encoding utf8
     Push-Location $Source
     try {
-        & (Join-Path $Source 'eng/build.ps1') @buildArgs 2>&1 |
+        & (Join-Path $Source 'eng/build.ps1') @buildParams @msbuildArgs 2>&1 |
             Tee-Object -FilePath (Join-Path $buildLogs "$Variant-build.log") | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "$Variant build failed with $LASTEXITCODE" }
     } finally { Pop-Location }

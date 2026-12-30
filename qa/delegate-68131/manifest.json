@@ -7,8 +7,8 @@
     },
     {
       "path": "BuildAndCompare.ps1",
-      "sha256": "b5fdce5b45b2c190fb350a70f64b49e6a806ae474a4618d3d7654781ae82fb44",
-      "bytes": 7566
+      "sha256": "935269e81dc47bb39f8463c440058bb875315a44994633035928e04297a284e9",
+      "bytes": 7874
     },
     {
       "path": "DelegateTests.before.cs",
